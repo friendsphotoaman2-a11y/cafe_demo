@@ -15,7 +15,7 @@ export async function verifyManagerAuth() {
     return { isAuthorized: false, user: null };
   }
 
-  const allowedEmails = (process.env.MANAGER_EMAILS || '')
+  const allowedEmails = (process.env.MANAGER_EMAILS || 'amanrajbhar199918@gmail.com,friendsphotoaman2@gmail.com')
     .split(',')
     .map(e => e.trim().toLowerCase())
     .filter(Boolean);

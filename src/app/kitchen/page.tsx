@@ -38,8 +38,6 @@ export default function KitchenPage() {
   useEffect(() => {
     async function checkAuth() {
       if (typeof window === 'undefined') return;
-      const devCookie = document.cookie.includes('cafe_manager_dev_mode=true');
-      if (devCookie) return;
 
       const supabase = createClient();
       const {

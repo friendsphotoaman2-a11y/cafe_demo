@@ -62,7 +62,7 @@ export async function GET() {
       }
 
       // 3. Check env allowlist
-      const envEmails = (process.env.MANAGER_EMAILS || 'friendsphotoaman2@gmail.com')
+      const envEmails = (process.env.MANAGER_EMAILS || 'amanrajbhar199918@gmail.com,friendsphotoaman2@gmail.com')
         .split(',')
         .map(e => e.trim().toLowerCase());
       if (envEmails.includes(email)) {

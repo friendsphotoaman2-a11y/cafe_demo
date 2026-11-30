@@ -18,11 +18,6 @@ export interface ManagerAuthResult {
  */
 export async function verifyManagerAuth(req?: NextRequest): Promise<ManagerAuthResult> {
   try {
-    // In local non-production development, allow dev cookie bypass
-    if (req?.cookies?.get('cafe_manager_dev_mode')?.value === 'true' && process.env.NODE_ENV !== 'production') {
-      return { allowed: true, email: 'developer@local.dev' };
-    }
-
     const supabase = await createClient();
     const {
       data: { user },
@@ -59,7 +54,7 @@ export async function verifyManagerAuth(req?: NextRequest): Promise<ManagerAuthR
     const email = authUser.email.toLowerCase().trim();
 
     // 1. Check MANAGER_EMAILS environment variable allowlist
-    const envEmails = (process.env.MANAGER_EMAILS || '')
+    const envEmails = (process.env.MANAGER_EMAILS || 'amanrajbhar199918@gmail.com,friendsphotoaman2@gmail.com')
       .split(',')
       .map(e => e.trim().toLowerCase())
       .filter(Boolean);

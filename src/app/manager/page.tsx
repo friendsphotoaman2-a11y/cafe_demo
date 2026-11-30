@@ -35,7 +35,7 @@ import {
   setAudioEnabled,
   setAudioVolume,
 } from '@/lib/audio-chime';
-import { apiUrl, getCookiePath } from '@/lib/base-path';
+import { apiUrl } from '@/lib/base-path';
 import { formatSheetDate, formatSheetDateTime } from '@/lib/date-utils';
 import {
   KeyRound,
@@ -224,15 +224,6 @@ export default function ManagerDashboard() {
   // 1. Authenticate & Authorize Manager
   useEffect(() => {
     async function verifyAuth() {
-      const isDevMode =
-        sessionStorage.getItem('cafe_manager_dev_mode') === 'true' ||
-        document.cookie.includes('cafe_manager_dev_mode=true');
-
-      if (isDevMode) {
-        setManagerEmail('developer@local (Dev Mode)');
-        return;
-      }
-
       const supabase = createClient();
       const {
         data: { user },
@@ -509,8 +500,6 @@ export default function ManagerDashboard() {
   async function handleLogout() {
     const supabase = createClient();
     await supabase.auth.signOut();
-    sessionStorage.removeItem('cafe_manager_dev_mode');
-    document.cookie = `cafe_manager_dev_mode=; path=${getCookiePath()}; expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
     router.replace('/manager/login');
   }
 
@@ -3106,7 +3095,7 @@ export default function ManagerDashboard() {
                     Verified with database <code>staff_emails</code> and <code>is_manager()</code> RPC function:
                   </p>
                   <code className="text-white font-mono text-[11px] block bg-stone-900 px-3 py-1.5 rounded-lg border border-stone-800 break-all">
-                    friendsphotoaman2@gmail.com
+                    amanrajbhar199918@gmail.com, friendsphotoaman2@gmail.com
                   </code>
                 </div>
 

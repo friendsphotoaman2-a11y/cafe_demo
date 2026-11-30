@@ -12,12 +12,6 @@ export async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // Allow dev bypass mode for rapid testing if present
-    const devCookie = request.cookies.get('cafe_manager_dev_mode')?.value;
-    if (devCookie === 'true') {
-      return NextResponse.next();
-    }
-
     // Verify session via Supabase
     let supabaseResponse = NextResponse.next({ request });
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -80,12 +74,6 @@ export async function middleware(request: NextRequest) {
   if (pathname.startsWith('/manager') || pathname.startsWith('/kitchen')) {
     // Exclude /manager/login and auth endpoints from redirect loop
     if (pathname.startsWith('/manager/login') || pathname.startsWith('/manager/auth')) {
-      return NextResponse.next();
-    }
-
-    // Allow dev bypass mode for rapid local testing
-    const devCookie = request.cookies.get('cafe_manager_dev_mode')?.value;
-    if (devCookie === 'true') {
       return NextResponse.next();
     }
 
